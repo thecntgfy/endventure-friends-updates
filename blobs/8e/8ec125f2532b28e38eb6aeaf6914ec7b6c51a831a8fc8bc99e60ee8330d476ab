@@ -1,0 +1,28 @@
+{
+  "type": "farmingforblockheads:market",
+  "preset": "the_endventure:maps",
+  "category": "the_endventure:maps",
+  "payment": {
+    "ingredient": {
+      "item": "magic_coins:gold_coin"
+    },
+    "count": 1
+  },
+  "result": {
+    "count": 1,
+    "item": "irons_spellbooks:furled_map",
+    "components": {
+      "irons_spellbooks:furled_map_data": {
+        "destination": "bosses_of_mass_destruction:gauntlet_arena",
+        "descriptionOverride": {
+          "translate": "Gauntlet Arena"
+        },
+        "dimension": "minecraft:the_nether"
+      },
+      "minecraft:lore": [
+        "{\"translate\":\"endventure.data.b3b8e5b4efe4e5ed\",\"fallback\":\"[Bosses of Mass Destruction - Nether]\",\"italic\":false,\"color\":\"gray\"}"
+      ],
+      "minecraft:custom_name": "[{\"translate\":\"endventure.data.230a842f541432c6\",\"fallback\":\"Gauntlet Arena Map\"}]"
+    }
+  }
+}

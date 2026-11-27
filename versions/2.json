@@ -1,0 +1,265 @@
+{
+  "changes": [
+    {
+      "path": "config/ftbquests/quests/lang/ru_ru.snbt",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "d012795f5c162d019fd35d16d79c92bd069b3f29affdb515f964c72a51f39566",
+      "to_size": 372079
+    },
+    {
+      "path": "kubejs/assets/alshanex_familiars/lang/ru_ru.json",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "d3278ac7266d06381ba1e562b6a0df4dda39e7a3425ac831aad81b308e676c0f",
+      "to_size": 23068
+    },
+    {
+      "path": "kubejs/assets/ftbquests/lang/ru_ru.json",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "3d985a94272c61902254d95e3d1a1aadf1d6f36d6d59788c52750be1b3c9523b",
+      "to_size": 38867
+    },
+    {
+      "path": "kubejs/assets/kubejs/lang/en_us.json",
+      "from_hash": "cef06db9704e288fcd827a8af82d0482bf1576225f1afc29560df63a92a9f28e",
+      "from_size": 89,
+      "to_hash": "11ecb2bef936439e810b25e2a84d50ae7279eb8a89c9372026ec9eb2d80f4a1c",
+      "to_size": 10227
+    },
+    {
+      "path": "kubejs/assets/kubejs/lang/ru_ru.json",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "4a8c3ed8f6123c369ff4b21d98551fa384f9e7956ca4f2d1dd93867688581906",
+      "to_size": 20325
+    },
+    {
+      "path": "kubejs/client_scripts/main.js",
+      "from_hash": "9d79ab8de05596208be1c3116a620a359bfe3b18496b115802fae1e80420da1a",
+      "from_size": 8722,
+      "to_hash": "ee6abc99954cd706bf3c05aca7517bc695dfab74093eb0ff79038852fb5067ae",
+      "to_size": 10769
+    },
+    {
+      "path": "kubejs/data/apotheosis/advancement/progression/pinnacle.json",
+      "from_hash": "ef18e17a8f7b45e384c551de8fd9cabeb87a5929c534a77a4993ddd41757f188",
+      "from_size": 470,
+      "to_hash": "03f3ca88fd987950a17f49415e288d24fe03193777bfa21d8d2a9c55f326bbf5",
+      "to_size": 592
+    },
+    {
+      "path": "kubejs/data/apotheosis/apothic_elites/overworld/craig.json",
+      "from_hash": "f1bf64e3e981759fee367f4e072485278d47080c168a75418a38dc038c648f54",
+      "from_size": 2423,
+      "to_hash": "aa6016708d061d6e9dfae0ea37631a6e09a332f19cff262f20324ca9bbc327f4",
+      "to_size": 1907
+    },
+    {
+      "path": "kubejs/data/nova_structures/loot_table/special_items/curse_linger.json",
+      "from_hash": "55e2d1d11eeb17ce52fd197115575eae0bf27a4185f3deb75ad6c7b86e9f0e8a",
+      "from_size": 1029,
+      "to_hash": "46f44b9e308b5b3ed97890ac4e5b83d9ea6a06cc6e4736e328f47a73b1de8881",
+      "to_size": 1056
+    },
+    {
+      "path": "kubejs/data/nova_structures/loot_table/special_items/dolphin_splash.json",
+      "from_hash": "bed1a025b12a7f7271cc6a633188327b1dc2bb43de4cb291fb528fa9af19781e",
+      "from_size": 1014,
+      "to_hash": "14886ccee3392abda7f672cb09ee32f4725a725bfb678b598d061dd0f81f7724",
+      "to_size": 1041
+    },
+    {
+      "path": "kubejs/data/the_endventure/market_categories/boss_tokens.json",
+      "from_hash": "f34bab8d105a1031dc9e49690a15c032b38bcd9b6b2dcf621595af3ecaa4308b",
+      "from_size": 125,
+      "to_hash": "0debf7f041f4f6dbfbc076c100957fd93b00870f75f2ed374559cca727758e46",
+      "to_size": 170
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/magic_coins/book_unbreakable.json",
+      "from_hash": "26e2e8202b002ecf16b3234340d50fc277d2d968ed01178f6797011311e2e482",
+      "from_size": 558,
+      "to_hash": "8346443c506721e21cd71c3e1ac96e11c5c3675a1d3b2c1ab0af597b776334f7",
+      "to_size": 592
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/acropolis.json",
+      "from_hash": "c53a60ee324c2e3babb455284699a31ce5982638ce7e4bff15c0dd585ad71fa7",
+      "from_size": 747,
+      "to_hash": "6f3a6d14b0c566e3b4a13c5b66269f109d271551904068b5e7a20524baad2f17",
+      "to_size": 843
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/ancient_city.json",
+      "from_hash": "e8a3b28fbbbc3e140e13c95de5993b48031166cc3307f8cdbc5a7569b5d45e9f",
+      "from_size": 742,
+      "to_hash": "d1d5de3750b43ae14c22fe790544a8c5973e3260636b0826a8d7f9ad83a7d24a",
+      "to_size": 844
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/ancient_factory.json",
+      "from_hash": "8dc02ce054514268d51a757222fa027b49342060a48b0132d16d523c8ea12fdb",
+      "from_size": 759,
+      "to_hash": "911f249fb1c1e9f5493f3f5d39ad261faefdcf311a406fdffe63db32ef37fdab",
+      "to_size": 861
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/burning_arena.json",
+      "from_hash": "951f8a1726c1b46f7b1cf16ed8a5317532a66c3a8eef9fd1d237dec1587d5364",
+      "from_size": 751,
+      "to_hash": "d103f974b81df1bdfdc023eb7fed0fccb71fee088734da676335bc4f3df2324d",
+      "to_size": 853
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/citadel.json",
+      "from_hash": "986860f576265c386e06fe3560aaece3141d53aa596da25920f818a74802e460",
+      "from_size": 810,
+      "to_hash": "4078389ea6204b822a066f4028cae013ac1fc7d425ac3ffef077c7e643f9877e",
+      "to_size": 834
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/cursed_pyramid.json",
+      "from_hash": "ed4925cb0758ff856f66aed9b4b386ddeed1bd6640114c973be8979607dbfbb1",
+      "from_size": 762,
+      "to_hash": "28635bec9c5c7e14fb0384760f5ed8126bbfdbff1094c24b145d5dcd39ace708",
+      "to_size": 858
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/evoker_fort_attack_plans.json",
+      "from_hash": "ea4038bc919004eac4c26f7a022f9f110e5b8aa14b312c624446b56957c56f9a",
+      "from_size": 783,
+      "to_hash": "e3f70238b1b565dcc1898f43819dcf7bb3b505d846087b9b0bc9be8f51c18e0f",
+      "to_size": 885
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/frosted_prison.json",
+      "from_hash": "b4b5ccb1a426ec462c2e0629b0b79cb67111463f11d9a7e5a26469439f752c10",
+      "from_size": 762,
+      "to_hash": "009005ae527034a7e31a798289273768ee32cd101e82c8e0e5513eab47d07f91",
+      "to_size": 858
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/gauntlet_arena.json",
+      "from_hash": "bf37c84b9fc3870e229d65ce4bedf3eb35ca57a344daf32639b49bb4d2191a05",
+      "from_size": 786,
+      "to_hash": "8ec125f2532b28e38eb6aeaf6914ec7b6c51a831a8fc8bc99e60ee8330d476ab",
+      "to_size": 882
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/infested_ruins.json",
+      "from_hash": "edcdbbb51a9f82b303a9f89e9cd6e5e37345e8d10b77ec343887225ee2053dde",
+      "from_size": 764,
+      "to_hash": "a7658dcdac47bb1c388cd47c65a9025dea2aa752d59b9a646d3a52a167291c0c",
+      "to_size": 866
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/mangrove_hut.json",
+      "from_hash": "8b5edf0060373bab0d5b73866d37e12e1d0bffcbbc05ae89a11344d41ed3a96e",
+      "from_size": 780,
+      "to_hash": "7c642931f4ee0152f79e5bf99350b82cca33fa26d9d68b1c695714bdc8562757",
+      "to_size": 882
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/mansion.json",
+      "from_hash": "4b5426422be1b5eca6f2fa87a60b139c1112a8f4ab589a3c7be91a636eda8b83",
+      "from_size": 730,
+      "to_hash": "3da4663f35139a0c2d67c2697e7f52f6f584070b46db699a6831db7e421914fd",
+      "to_size": 832
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/monument.json",
+      "from_hash": "f859899540061e6a3d9fa2dcaeb24f2c77da69a7db47cf62c66b1dbeb9161924",
+      "from_size": 742,
+      "to_hash": "3bf58c9bcf3fe889c0576c2f8079443cf789705eea19a1a95faa8f7a39e16a14",
+      "to_size": 844
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/obsidilith_arena.json",
+      "from_hash": "855b441bec65aa4862d46942196b67254869e07964d2b0492eed755feffb5643",
+      "from_size": 810,
+      "to_hash": "594bd0084537496ff9765781df69cb6ca6f2c943d2948e8965bb1992698db187",
+      "to_size": 906
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/ruined_citadel.json",
+      "from_hash": "f14d716cb6b6c8764b03b8a64017cb03c1f0cc8a48d77c71b4b35a59572e0856",
+      "from_size": 758,
+      "to_hash": "b4d2bc958c1c712c23a845de18138f6608de0510d5c203f118d7739004da2624",
+      "to_size": 854
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/soul_black_smith.json",
+      "from_hash": "e6aa229cd00150857dcd30feffb158743b2b91aa26751f531f2c84fe8665a2ae",
+      "from_size": 764,
+      "to_hash": "9f353e04a8958ab4c1614190a9c3363043b90e916fadca94befccaf08afabafd",
+      "to_size": 860
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/sunken_city.json",
+      "from_hash": "c1b6966210af74b5ce529098066075700058940899fe164e6453f9f878911bf4",
+      "from_size": 747,
+      "to_hash": "7ae3c4c8310c3b93d7a498cd3b4469f2086fa76a86e11d597416982ea5faf230",
+      "to_size": 849
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/the_cataboms.json",
+      "from_hash": "04742f20ad937e5c61f2f05966fa071e7490271adb7f51af34dc5d0e0d7fcdb5",
+      "from_size": 757,
+      "to_hash": "69ba86e3aaab23395c5866b94de5c120a1edce9c4463a6c6b90ff7a39cd54aea",
+      "to_size": 858
+    },
+    {
+      "path": "kubejs/data/the_endventure/recipe/market/maps/void_blossom.json",
+      "from_hash": "f578966af576f3c4e2c4efbd9e738f4c781a96931d7a295d2bead3dca9c891f0",
+      "from_size": 782,
+      "to_hash": "d60b3962959c47f16ab0d6a23ce79432e0bbdf361f165a2aba4c2f64741d693d",
+      "to_size": 878
+    },
+    {
+      "path": "kubejs/data/treasurebags/loot_table/bags/anubis_set.json",
+      "from_hash": "0289bfe731291501cc7edbccb895dca76b5c524c9bff84502a70134caaa8494d",
+      "from_size": 2296,
+      "to_hash": "8b8241bc25c2a0a1357b0c7c8fc092feac3693e4444c1d69b3bdca52d9c9e2b5",
+      "to_size": 2510
+    },
+    {
+      "path": "kubejs/data/treasurebags/loot_table/bags/domaru_set.json",
+      "from_hash": "0c127625bc9102230fd88c8502a0cd64b62d18a821b3a500f1643022b5c0e218",
+      "from_size": 2288,
+      "to_hash": "755d37c7eaed014ed30a4cfaaaa79f85610c47b7baf13d003f9bf6009cc37109",
+      "to_size": 2502
+    },
+    {
+      "path": "kubejs/data/treasurebags/loot_table/bags/holy_set.json",
+      "from_hash": "f6f76f7d698eff349c687fecb0e9313231a85694dbdc4c8910bf5a88426e1b14",
+      "from_size": 4986,
+      "to_hash": "9497c5d5cf463403ba5da34509eebf178294db86fcb391f6adaf3e117b889056",
+      "to_size": 5420
+    },
+    {
+      "path": "kubejs/data/treasurebags/loot_table/bags/quetzalcoatl_set.json",
+      "from_hash": "26acc62152060758c9ae30c193509fe09a0bc031b6925dc923aaf24dacb8a580",
+      "from_size": 2395,
+      "to_hash": "6f016da37d2d2832a19f4876ad78f6effe2c6a19aeaac7115ddebe76ef4bff87",
+      "to_size": 2524
+    },
+    {
+      "path": "kubejs/server_scripts/rightclicks.js",
+      "from_hash": "4967c633c11ac7ecf2443f9e2912496eeba0623039c1c541d07066167ea9728c",
+      "from_size": 609,
+      "to_hash": "c75b1351ebc09de884f0923956abea0d99961e2bc517a029e241852164c5fc8d",
+      "to_size": 600
+    },
+    {
+      "path": "kubejs/startup_scripts/main.js",
+      "from_hash": "fd7561dc540cf41eb4c95a4cd1f6c8a5cf194b1d76b3addde984b318fd5b2005",
+      "from_size": 18905,
+      "to_hash": "0993cb599ec107f89ec08fb995a72fcaabab8e45af3449d368ef3d7403673ebd",
+      "to_size": 18916
+    }
+  ],
+  "hash_function": "SHA-2 256",
+  "unsup_manifest": "update-1"
+}

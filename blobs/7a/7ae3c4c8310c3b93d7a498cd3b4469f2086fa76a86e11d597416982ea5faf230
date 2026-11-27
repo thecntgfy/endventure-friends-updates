@@ -1,0 +1,28 @@
+{
+  "type": "farmingforblockheads:market",
+  "preset": "the_endventure:maps",
+  "category": "the_endventure:maps",
+  "payment": {
+    "ingredient": {
+      "item": "magic_coins:gold_coin"
+    },
+    "count": 4
+  },
+  "result": {
+    "count": 1,
+    "item": "irons_spellbooks:furled_map",
+    "components": {
+      "irons_spellbooks:furled_map_data": {
+        "destination": "cataclysm:sunken_city",
+        "descriptionOverride": {
+          "translate": "Sunken City"
+        },
+        "dimension": "minecraft:overworld"
+      },
+      "minecraft:lore": [
+        "{\"translate\":\"endventure.data.8815551fad8c6a77\",\"fallback\":\"[L_Ender Cataclysm - Overworld]\",\"italic\":false,\"color\":\"gray\"}"
+      ],
+      "minecraft:custom_name": "[{\"translate\":\"endventure.data.22bcc024306b0a86\",\"fallback\":\"Sunken City Map\"}]"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tooltip": {
+    "translate": "endventure.data.eb956df8f49c4888",
+    "fallback": "Boss Token"
+  },
+  "icon": {
+    "id": "kubejs:boss_token"
+  },
+  "sortIndex": 6
+}

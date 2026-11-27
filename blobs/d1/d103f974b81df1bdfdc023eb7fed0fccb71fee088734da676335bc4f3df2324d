@@ -1,0 +1,28 @@
+{
+  "type": "farmingforblockheads:market",
+  "preset": "the_endventure:maps",
+  "category": "the_endventure:maps",
+  "payment": {
+    "ingredient": {
+      "item": "magic_coins:gold_coin"
+    },
+    "count": 5
+  },
+  "result": {
+    "count": 1,
+    "item": "irons_spellbooks:furled_map",
+    "components": {
+      "irons_spellbooks:furled_map_data": {
+        "destination": "cataclysm:burning_arena",
+        "descriptionOverride": {
+          "translate": "Burning Arena"
+        },
+        "dimension": "minecraft:the_nether"
+      },
+      "minecraft:lore": [
+        "{\"translate\":\"endventure.data.19148996534d9829\",\"fallback\":\"[L_Ender Cataclysm - Nether]\",\"italic\":false,\"color\":\"gray\"}"
+      ],
+      "minecraft:custom_name": "[{\"translate\":\"endventure.data.6a6740c17e4037b6\",\"fallback\":\"Burning Arena Map\"}]"
+    }
+  }
+}

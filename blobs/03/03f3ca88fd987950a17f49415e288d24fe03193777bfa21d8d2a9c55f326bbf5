@@ -1,0 +1,24 @@
+{
+  "parent": "apotheosis:progression/haven",
+  "criteria": {
+    "manual_trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "background": "apotheosis:textures/advancements/bg/apoth.png",
+    "title": {
+      "translate": "endventure.data.5db4ddc10a93d16d",
+      "fallback": "Beyond the End"
+    },
+    "description": {
+      "translate": "endventure.data.c64ead08a9555bf7",
+      "fallback": "You’ve freed the End... but there’s more to do."
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:end_crystal"
+    }
+  }
+}

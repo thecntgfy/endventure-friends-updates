@@ -1,0 +1,28 @@
+{
+  "type": "farmingforblockheads:market",
+  "preset": "the_endventure:maps",
+  "category": "the_endventure:maps",
+  "payment": {
+    "ingredient": {
+      "item": "magic_coins:gold_coin"
+    },
+    "count": 3
+  },
+  "result": {
+    "count": 1,
+    "item": "irons_spellbooks:furled_map",
+    "components": {
+      "irons_spellbooks:furled_map_data": {
+        "destination": "bosses_of_mass_destruction:obsidilith_arena",
+        "descriptionOverride": {
+          "translate": "Obsidilith Arena"
+        },
+        "dimension": "eternal_starlight:starlight"
+      },
+      "minecraft:lore": [
+        "{\"translate\":\"endventure.data.1d3e25a4ed70f1f8\",\"fallback\":\"[Bosses of Mass Destruction - Eternal Starlight]\",\"italic\":false,\"color\":\"gray\"}"
+      ],
+      "minecraft:custom_name": "[{\"translate\":\"endventure.data.352bc92fa96ba354\",\"fallback\":\"Obsidilith Arena Map\"}]"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+// Hide Recipes
+RecipeViewerEvents.removeEntriesCompletely('item', item =>{
+  global.REMOVE_ITEMS.forEach(id => {
+    item.remove(id)
+  })
+
+  const itemsToRemove = [
+    'incomplete_barbecue_stick',
+    'incomplete_cod_roll',
+    'incomplete_kelp_roll',
+    'incomplete_melon_popsicle',
+    'incomplete_mutton_wrap',
+    'incomplete_salmon_roll',
+    'incomplete_stuffed_potato',
+    'incomplete_bacon_and_eggs',
+    'incomplete_grilled_salmon',
+    'incomplete_rice_roll_medley_block',
+    'incomplete_roast_chicken_block',
+    'incomplete_roasted_mutton_chops',
+    'incomplete_shepherds_pie_block',
+    'incomplete_steak_and_potatoes',
+    'incomplete_blackstone'
+  ]
+
+  itemsToRemove.forEach(id => {
+    item.remove(`kubejs:${id}`)
+  })
+})
+
+// Hide Categories 
+RecipeViewerEvents.removeCategories(event => {
+  event.remove('apothic_enchanting:enchanting')
+  event.remove('ftbquests:loot_crate')
+  event.remove('ftbquests:quest')
+  event.remove('simplelootviewer:archaeology')
+  event.remove('simplelootviewer:block')
+  event.remove('simplelootviewer:dispenser')
+  event.remove('simplelootviewer:fishing')
+  event.remove('simplelootviewer:hero')
+  event.remove('simplelootviewer:loot_chest')
+  event.remove('simplelootviewer:misc')
+})
+
+RecipeViewerEvents.addInformation('item', item =>{
+  let fromMarket = [Text.translate('endventure.jei.market')]
+
+  //other
+  item.add("irons_spellbooks:decrepit_key", [Text.translate('endventure.jei.irons_spellbooks.decrepit_key')])
+  item.add("irons_spellbooks:pyrium_ingot", [Text.translate('endventure.jei.irons_spellbooks.pyrium_ingot')])
+  item.add("hazennstuff:fireblossom", [Text.translate('endventure.jei.hazennstuff.fireblossom')])
+  item.add("irons_spellbooks:divine_soulshard", [Text.translate('endventure.jei.irons_spellbooks.divine_soulshard')])
+ 
+  item.add("kubejs:forgotten_eye_fragment_core", [Text.translate('endventure.jei.kubejs.forgotten_eye_fragment_core')])
+  item.add("kubejs:forgotten_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.forgotten_eye_fragment_shard')])
+  item.add("kubejs:forgotten_eye_fragment_cracked", [Text.translate('endventure.jei.kubejs.forgotten_eye_fragment_cracked')])
+
+  item.add("kubejs:cursed_eye_fragment_core", [Text.translate('endventure.jei.kubejs.cursed_eye_fragment_core')])
+  item.add("kubejs:cursed_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.cursed_eye_fragment_shard')])
+  item.add("kubejs:cursed_eye_fragment_cracked", [Text.translate('endventure.jei.kubejs.cursed_eye_fragment_cracked')])
+
+  item.add("kubejs:lost_eye_fragment_core", [Text.translate('endventure.jei.kubejs.lost_eye_fragment_core')])
+  item.add("kubejs:lost_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.lost_eye_fragment_shard')])
+  item.add("kubejs:lost_eye_fragment_cracked", [Text.translate('endventure.jei.kubejs.lost_eye_fragment_cracked')])
+
+  item.add("kubejs:lich_eye_fragment_core", [Text.translate('endventure.jei.kubejs.lich_eye_fragment_core')])
+  item.add("kubejs:lich_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.lich_eye_fragment_shard')])
+  item.add("kubejs:lich_eye_fragment_cracked", fromMarket)
+
+  item.add("kubejs:omen_eye_fragment_core", [Text.translate('endventure.jei.kubejs.omen_eye_fragment_core')])
+  item.add("kubejs:omen_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.omen_eye_fragment_shard')])
+  item.add("kubejs:omen_eye_fragment_cracked", [Text.translate('endventure.jei.kubejs.omen_eye_fragment_cracked')])
+
+  item.add("kubejs:gilded_eye_fragment_core", [Text.translate('endventure.jei.kubejs.gilded_eye_fragment_core')])
+  item.add("kubejs:gilded_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.gilded_eye_fragment_shard')])
+  item.add("kubejs:gilded_eye_fragment_cracked", [Text.translate('endventure.jei.kubejs.gilded_eye_fragment_cracked')])
+
+  item.add("kubejs:cryptic_eye_fragment_core", [Text.translate('endventure.jei.kubejs.cryptic_eye_fragment_core')])
+  item.add("kubejs:cryptic_eye_fragment_shard", [Text.translate('endventure.jei.kubejs.cryptic_eye_fragment_shard')])
+  item.add("kubejs:cryptic_eye_fragment_cracked", fromMarket)
+
+  item.add("simplyswords:soulstealer", [Text.translate('endventure.jei.simplyswords.soulstealer')])
+  item.add("simplyswords:wraithfang", [Text.translate('endventure.jei.simplyswords.wraithfang')])
+  item.add("simplyswords:chompolotl", [Text.translate('endventure.jei.simplyswords.chompolotl')])
+
+  item.add("simplyswords:brimstone_claymore", [Text.translate('endventure.jei.simplyswords.brimstone_claymore')])
+  item.add("simplyswords:molten_edge", [Text.translate('endventure.jei.simplyswords.molten_edge')])
+
+  item.add("simplyswords:frostfall", [Text.translate('endventure.jei.simplyswords.frostfall')])
+  item.add("simplyswords:watcher_claymore", [Text.translate('endventure.jei.simplyswords.watcher_claymore')])
+
+  item.add("simplyswords:emberlash", [Text.translate('endventure.jei.simplyswords.emberlash')])
+  item.add("simplyswords:toxic_longsword", [Text.translate('endventure.jei.simplyswords.toxic_longsword')])
+
+  item.add("simplyswords:stormbringer", [Text.translate('endventure.jei.simplyswords.stormbringer')])
+  item.add("simplyswords:mjolnir", [Text.translate('endventure.jei.simplyswords.mjolnir')])
+
+  item.add("simplyswords:slumbering_lichblade", [Text.translate('endventure.jei.simplyswords.slumbering_lichblade')])
+  item.add("simplyswords:soulrender", [Text.translate('endventure.jei.simplyswords.soulrender')])
+
+  item.add("simplyswords:emberblade", [Text.translate('endventure.jei.simplyswords.emberblade')])
+  item.add("simplyswords:ribboncleaver", [Text.translate('endventure.jei.simplyswords.ribboncleaver')])
+
+  item.add("simplyswords:bramblethorn", [Text.translate('endventure.jei.simplyswords.bramblethorn')])
+  item.add("simplyswords:twisted_blade", [Text.translate('endventure.jei.simplyswords.twisted_blade')])
+
+  item.add("simplyswords:flamewind", [Text.translate('endventure.jei.simplyswords.flamewind')])
+  item.add("simplyswords:watching_warglaive", [Text.translate('endventure.jei.simplyswords.watching_warglaive')])
+
+  item.add("simplyswords:tempest", [Text.translate('endventure.jei.simplyswords.tempest')])
+  item.add("simplyswords:soulpyre", [Text.translate('endventure.jei.simplyswords.soulpyre')])
+
+  item.add("simplyswords:whisperwind", [Text.translate('endventure.jei.simplyswords.whisperwind')])
+  item.add("simplyswords:waxweaver", [Text.translate('endventure.jei.simplyswords.waxweaver')])
+
+  item.add("simplyswords:hiveheart", [Text.translate('endventure.jei.simplyswords.hiveheart')])
+  item.add("simplyswords:caelestis", [Text.translate('endventure.jei.simplyswords.caelestis')])
+
+  item.add("simplyswords:dormant_relic", [Text.translate('endventure.jei.simplyswords.dormant_relic')])
+  item.add("simplyswords:thunderbrand", [Text.translate('endventure.jei.simplyswords.thunderbrand')])
+
+  item.add("simplyswords:enigma", [Text.translate('endventure.jei.simplyswords.enigma')])
+  item.add("simplyswords:wickpiercer", [Text.translate('endventure.jei.simplyswords.wickpiercer')])
+
+  item.add("simplyswords:storms_edge", [Text.translate('endventure.jei.simplyswords.storms_edge')])
+  item.add("simplyswords:stars_edge", [Text.translate('endventure.jei.simplyswords.stars_edge')])
+
+  item.add("simplyswords:hearthflame", [Text.translate('endventure.jei.simplyswords.hearthflame')])
+  item.add("simplyswords:soulkeeper", [Text.translate('endventure.jei.simplyswords.soulkeeper')])
+  item.add("simplyswords:icewhisper", [Text.translate('endventure.jei.simplyswords.icewhisper')])
+  item.add("simplyswords:arcanethyst", [Text.translate('endventure.jei.simplyswords.arcanethyst')])
+  item.add("simplyswords:shadowsting", [Text.translate('endventure.jei.simplyswords.shadowsting')])
+  item.add("simplyswords:livyatan", [Text.translate('endventure.jei.simplyswords.livyatan')])
+  //34 total
+  item.add("hazennstuff:overgrown_bone", [Text.translate('endventure.jei.hazennstuff.overgrown_bone')])
+  item.add("hazennstuff:excalibur_fragment", [Text.translate('endventure.jei.hazennstuff.excalibur_fragment')])
+  item.add("hazennstuff:pendant_of_harmony", [Text.translate('endventure.jei.hazennstuff.pendant_of_harmony')])
+
+  item.add("garnished:vermilion_kelp", [Text.translate('endventure.jei.garnished.vermilion_kelp')])
+  item.add("garnished:bok_choy", [Text.translate('endventure.jei.garnished.bok_choy')])
+
+  // remove salt when fix recipe
+  //item.add('garnished:crushed_salt',"You need to use Mechanical Grindstone using Limestone")
+  
+  item.add('biomeswevegone:yucca_fruit',[Text.translate('endventure.jei.biomeswevegone.yucca_fruit')])
+  item.add('eternal_starlight:lunaris_cactus_fruit',[Text.translate('endventure.jei.eternal_starlight.lunaris_cactus_fruit')])
+  item.add('eternal_starlight:ether_bucket',[Text.translate('endventure.jei.eternal_starlight.ether_bucket')])
+  item.add('minecraft:brown_mushroom',[Text.translate('endventure.jei.minecraft.brown_mushroom')])
+})
+
+
+
+
+
+// Language names
+ClientEvents.lang("en_us", event => {
+  global.EYES.forEach(eye => {
+    event.renameItem(eye.id, eye.uiname);
+  });
+});
+
+let dics =[
+  'gamediscs:game_disc_rabbit',
+  'gamediscs:game_disc_flappy_bird',
+  'gamediscs:game_disc_slime',
+  'gamediscs:game_disc_blocktris',
+  'gamediscs:game_disc_pong',
+  'gamediscs:game_disc_froggie',
+  'gamediscs:game_disc_tnt_sweeper',
+]
+
+
+// Tooltips with order
+ItemEvents.modifyTooltips(event => {
+  global.EYES.forEach((eye, index) => {
+    event.modify(eye.id, tooltip => {
+      tooltip.removeLine(1);
+      tooltip.insert(1, Text.translate('endventure.tooltip.portal_eye', index + 1).color(0xFFA5F7));
+    });
+  });
+  
+  global.EYES_CATA.forEach((eye) => {
+    event.modify(eye, tooltip => {
+      tooltip.insert(1, Text.translate('endventure.tooltip.cata_eye').red())
+    })
+  })
+
+  dics.forEach((disc) => {
+    event.modify(disc, tooltip => {
+      tooltip.insert(1, Text.translate('endventure.tooltip.console_needed'))
+    })
+  })
+
+  event.modify('kubejs:token_basic', tooltip => {
+    tooltip.insert(1, Text.translate('endventure.tooltip.token_basic'))
+    tooltip.insert(2, Text.translate('endventure.tooltip.contract', 1))
+  })
+
+  event.modify('kubejs:token_medium', tooltip => {
+    tooltip.insert(1, Text.translate('endventure.tooltip.token_medium'))
+    tooltip.insert(2, Text.translate('endventure.tooltip.contract', 2))
+  })
+
+  event.modify('kubejs:token_advanced', tooltip => {
+    tooltip.insert(1, Text.translate('endventure.tooltip.token_advanced'))
+    tooltip.insert(2, Text.translate('endventure.tooltip.contract', 3))
+  })
+});
