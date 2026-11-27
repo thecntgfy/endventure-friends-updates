@@ -1,0 +1,13 @@
+{
+    "unsup_manifest":  "root-1",
+    "name":  "Endventure - Friends",
+    "versions":  {
+                     "current":  {
+                                     "name":  "Endventure 2.0.0",
+                                     "code":  1
+                                 },
+                     "history":  [
+
+                                 ]
+                 }
+}
