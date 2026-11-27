@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "path": "mods/jmi-neoforge-1.21.1-1.9.jar",
+      "from_hash": "a0c62b1b55c0d9058340e39e96cecbe20d25222e87d7513b9dceb8cd45a6a849",
+      "from_size": 100241,
+      "to_hash": "abb6180206b070517f75bc9a5726e334fbbe4f67f3c6c4e71424635d3d001267",
+      "to_size": 102459
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
