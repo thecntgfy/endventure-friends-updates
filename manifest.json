@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — исправление приватов JourneyMap",
-      "code": 3
+      "name": "Endventure 2.0.0 — перевод модов и карт рынка 1.1.0",
+      "code": 4
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — исправление приватов JourneyMap",
+        "code": 3
+      },
       {
         "name": "Endventure 2.0.0 — Русская локализация 1.0.0",
         "code": 2

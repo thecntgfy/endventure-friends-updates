@@ -1,0 +1,13 @@
+{
+  "hash_function": "SHA-2 256",
+  "unsup_manifest": "update-1",
+  "changes": [
+    {
+      "path": "config/paxi/resourcepacks/Endventure-RU-Mods-1.1.0.zip",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "7a006c6b842d531b1a4411c151a8548e78745cda581a10d69d9b09106d50d5ef",
+      "to_size": 275641
+    }
+  ]
+}
