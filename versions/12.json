@@ -1,0 +1,13 @@
+{
+  "hash_function": "SHA-2 256",
+  "changes": [
+    {
+      "path": "mods/endventure-reports-1.0.0.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "b1b435bed860ea727345af519fef8524ec44049e2d231dc9d1b57448ff7f44a2",
+      "to_size": 88319
+    }
+  ],
+  "unsup_manifest": "update-1"
+}
