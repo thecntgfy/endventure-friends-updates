@@ -1,0 +1,14 @@
+{
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256",
+  "changes": [
+    {
+      "path": "mods/backpack_side_gui-1.4.2-neoforge-1.21.1.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "5944cbb981f2175a98cec1f85a5f5391c23084e87e149c88280ebefe6a249708",
+      "to_size": 160906,
+      "url": "https://cdn.modrinth.com/data/I99J8sr3/versions/nJo8qx0P/backpack_side_gui-1.4.2-neoforge-1.21.1.jar"
+    }
+  ]
+}
