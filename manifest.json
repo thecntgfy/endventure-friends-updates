@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — серый интерфейс рюкзака",
-      "code": 9
+      "name": "Endventure 2.0.0 — Shift-клики на верстаке",
+      "code": 10
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — серый интерфейс рюкзака",
+        "code": 9
+      },
       {
         "name": "Endventure 2.0.0 — русский интерфейс Sophisticated GUI",
         "code": 8

@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "path": "mods/endventure-sgui-transfer-1.0.0.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "a314425a86da2aa57f41479d4da0602a2bcc65bab8fb17e6fa50d130e3a079c5",
+      "to_size": 3721
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
