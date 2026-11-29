@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — Backpack Side GUI",
-      "code": 6
+      "name": "Endventure 2.0.0 — Sophisticated GUI",
+      "code": 7
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — Backpack Side GUI",
+        "code": 6
+      },
       {
         "name": "Endventure 2.0.0 — Distant Horizons 3.3.3",
         "code": 5

@@ -1,0 +1,21 @@
+{
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256",
+  "changes": [
+    {
+      "path": "mods/backpack_side_gui-1.4.2-neoforge-1.21.1.jar",
+      "from_hash": "5944cbb981f2175a98cec1f85a5f5391c23084e87e149c88280ebefe6a249708",
+      "from_size": 160906,
+      "to_hash": null,
+      "to_size": 0
+    },
+    {
+      "path": "mods/sophisticatedgui-1.21.1-2026.7-NeoForge.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "01c68972e866fac8488f1a2e89eb43ba5eb886c8bdbe13a1aeba66ecf512d23a",
+      "to_size": 155656,
+      "url": "https://cdn.modrinth.com/data/VFbFdqtt/versions/NIDOEzBt/sophisticatedgui-1.21.1-2026.7-NeoForge.jar"
+    }
+  ]
+}
