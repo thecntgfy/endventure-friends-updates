@@ -1,0 +1,13 @@
+{
+  "unsup_manifest": "update-1",
+  "changes": [
+    {
+      "path": "mods/endventure-sophisticated-gui-ru-1.0.0.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "e8e196a8a55100c5d131a38f9b279e4ff46ef49cf55f268d8f478c2455bfc43d",
+      "to_size": 6170
+    }
+  ],
+  "hash_function": "SHA-2 256"
+}

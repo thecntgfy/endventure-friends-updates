@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — Sophisticated GUI",
-      "code": 7
+      "name": "Endventure 2.0.0 — русский интерфейс Sophisticated GUI",
+      "code": 8
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — Sophisticated GUI",
+        "code": 7
+      },
       {
         "name": "Endventure 2.0.0 — Backpack Side GUI",
         "code": 6
