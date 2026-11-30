@@ -1,0 +1,277 @@
+param([ValidateSet('Apply','Restore')] [string]$Mode = 'Apply')
+$ErrorActionPreference = 'Stop'
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$root = Split-Path -Parent $PSScriptRoot
+$backup = Join-Path $root 'Friends-Performance-Backup'
+
+function Read-Text($Path) {
+    if ([IO.File]::Exists($Path)) { return [IO.File]::ReadAllText($Path, $utf8) }
+    return ''
+}
+
+function Write-Atomic($Path, [byte[]]$Bytes) {
+    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
+    $temp = "$Path.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllBytes($temp, $Bytes)
+        if ([IO.File]::Exists($Path)) { [IO.File]::Replace($temp, $Path, "$temp.old") }
+        else { [IO.File]::Move($temp, $Path) }
+    } finally {
+        [IO.File]::Delete($temp)
+        [IO.File]::Delete("$temp.old")
+    }
+}
+
+function Get-DisplayLimit {
+    if (-not ('FriendsScreen' -as [type])) {
+        Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class FriendsScreen {
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+    private static extern bool EnumDisplaySettings(string device, int mode, IntPtr data);
+    public static int RefreshRate() {
+        IntPtr p = Marshal.AllocHGlobal(220);
+        try {
+            Marshal.Copy(new byte[220], 0, p, 220);
+            Marshal.WriteInt16(p, 68, 220);
+            return EnumDisplaySettings(null, -1, p) ? Marshal.ReadInt32(p, 184) : 0;
+        } finally { Marshal.FreeHGlobal(p); }
+    }
+}
+'@
+    }
+    $rate = [FriendsScreen]::RefreshRate()
+    if ($rate -ge 24) { return [int][Math]::Min(260, [Math]::Max(10, 10 * [Math]::Round($rate/10.0))) }
+    return 0
+}
+
+function Get-TextFields([string]$Text, $Spec) {
+    $values = [ordered]@{}
+    $section = ''
+    foreach ($line in [regex]::Split($Text, '\r?\n')) {
+        if ($line -match '^\s*\[([^\]]+)\]\s*(?:#.*)?$') { $section = $Matches[1]; continue }
+        if ($Spec.section -and $section -cne $Spec.section) { continue }
+        if ($line -match $Spec.pattern) {
+            $key = $Matches['key'].Trim()
+            if ($Spec.values.Contains($key)) {
+                if ($values.Contains($key)) { throw "Duplicate setting $key in $($Spec.path)" }
+                $values[$key] = $Matches['value'].Trim()
+            }
+        }
+    }
+    return $values
+}
+
+function Set-TextFields([string]$Text, $Spec, $Values, $Keys) {
+    $nl = if ($Text.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $lines = [Collections.Generic.List[string]]::new()
+    $section = ''; $found = @{}; $insert = -1
+    foreach ($line in [regex]::Split($Text, '\r?\n')) {
+        if ($line -match '^\s*\[([^\]]+)\]\s*(?:#.*)?$') {
+            $section = $Matches[1]
+            if ($Spec.section -and $section -ceq $Spec.section) { $insert = $lines.Count + 1 }
+        }
+        if ((!$Spec.section -or $section -ceq $Spec.section) -and $line -match $Spec.pattern) {
+            $k = $Matches['key'].Trim()
+            if ($Keys -ccontains $k) {
+                $found[$k] = $true
+                if ($Values.Contains($k)) { $lines.Add($Matches['prefix'] + $Values[$k] + $Matches['suffix']) }
+                continue
+            }
+        }
+        $lines.Add($line)
+    }
+    $missing = @($Keys | Where-Object { !$found.ContainsKey($_) -and $Values.Contains($_) })
+    if ($missing.Count) {
+        if ($insert -lt 0) {
+            $insert = $lines.Count
+            if ($insert -and $lines[$insert-1] -ceq '') { $insert-- }
+            if ($Spec.section) { $lines.Insert($insert, "[$($Spec.section)]"); $insert++ }
+        }
+        foreach ($k in $missing) { $lines.Insert($insert, "$k$($Spec.sep)$($Values[$k])"); $insert++ }
+    }
+    return [string]::Join($nl, $lines)
+}
+
+function Read-JsonFields([string]$Text, $spec) {
+    $values = [ordered]@{}
+    if (!$Text) { return $values }
+    $obj = ConvertFrom-Json -InputObject $Text
+    foreach ($k in $spec.values.Keys) {
+        $p = $obj; $exists = $true
+        foreach ($part in $k.Split('.')) {
+            if ($null -eq $p -or !$p.PSObject.Properties[$part]) { $exists = $false; break }
+            $p = $p.$part
+        }
+        if ($exists) { $values[$k] = $p }
+    }
+    return $values
+}
+
+function Set-JsonFields([string]$Text, $Values, $Keys) {
+    $obj = if ($Text) { ConvertFrom-Json -InputObject $Text } else { [pscustomobject]@{} }
+    foreach ($k in $Keys) {
+        $parts = $k.Split('.'); $node = $obj
+        for ($i=0; $i -lt $parts.Count-1; $i++) {
+            $part = $parts[$i]
+            if (!$node.PSObject.Properties[$part]) { $node | Add-Member -NotePropertyName $part -NotePropertyValue ([pscustomobject]@{}) }
+            $node = $node.$part
+        }
+        $leaf = $parts[-1]
+        if ($Values.Contains($k)) { $node | Add-Member -NotePropertyName $leaf -NotePropertyValue $Values[$k] -Force }
+        else { $node.PSObject.Properties.Remove($leaf) }
+    }
+    return ($obj | ConvertTo-Json -Depth 90) + [Environment]::NewLine
+}
+
+$gcSelector = '^-XX:[+-](Use(?:G1|Z|Serial|Parallel|ParallelOld|Shenandoah|Epsilon|ConcMarkSweep|ParNew)GC|ZGenerational)$'
+$heapSelector = '^-Xm[sx]\d+[kKmMgGtT]?$'
+function Get-Specs($Profile, [double]$RamGiB, [int]$Threads, [int]$Hz) {
+    $preset = Read-Text (Join-Path $PSScriptRoot 'preset.json') | ConvertFrom-Json
+    $specs = @()
+    foreach ($entry in $preset.files) {
+        $values = [ordered]@{}
+        foreach ($prop in $entry.values.PSObject.Properties) { $values[$prop.Name] = $prop.Value }
+        switch ($entry.path) {
+            'options.txt' { if ($Hz) { $values['maxFps'] = [string]$Hz } }
+            'config/DistantHorizons.toml' { $values['numberOfThreads'] = [string][Math]::Max(1,[Math]::Min(6,[Math]::Floor($Threads / 3))) }
+            'instance.json' {
+                $other = @($Profile.vmOptions | Where-Object {
+                    $_ -and $_ -notmatch $gcSelector -and ($RamGiB -lt 30 -or $_ -notmatch $heapSelector)
+                })
+                $values['vmOptions'] = @($other + @('-XX:+UseZGC','-XX:+ZGenerational'))
+                if ($RamGiB -ge 30) {
+                    $values['assignMemory']=$true; $values['minMemory']=4096; $values['maxMemory']=10240
+                }
+            }
+        }
+        if ($entry.path -eq 'config/memorysettings.json' -and $RamGiB -lt 30) { continue }
+        $sep = $entry.sep
+        $pattern = if ($entry.section) { '^(?<prefix>\s*(?<key>[^#=]+?)\s*=\s*)(?<value>[^#]*?)(?<suffix>\s*(?:#.*)?)$' }
+            else { '^(?<prefix>\s*(?<key>[^#!:=]+?)\s*' + [regex]::Escape($sep) + '\s*)(?<value>.*?)(?<suffix>\s*)$' }
+        $specs += @{path=$entry.path;json=$entry.json;section=$entry.section;sep=$sep;pattern=$pattern;values=$values}
+    }
+    return $specs
+}
+
+function Encode-Value($Value) { return ConvertTo-Json -InputObject $Value -Compress -Depth 90 }
+function Make-Changes($Specs, $Transaction, [bool]$Undo) {
+    $changes = @()
+    foreach ($spec in $Specs) {
+        $rel = $spec.path
+        $path = Join-Path $root $rel
+        $before = Read-Text $path
+        $current = if ($spec.json) { Read-JsonFields $before $spec } else { Get-TextFields $before $spec }
+        $desired = $spec.values
+        if ($Undo) {
+            $saved = Read-Text (Join-Path $Transaction "original/$rel")
+            $desired = if ($spec.json) { Read-JsonFields $saved $spec } else { Get-TextFields $saved $spec }
+            if ($spec.values.Contains('vmOptions') -and (Encode-Value $current.vmOptions) -cne (Encode-Value $spec.values.vmOptions)) {
+                $managed = $gcSelector
+                if ($spec.managedHeap) { $managed = "$gcSelector|$heapSelector" }
+                $keep = @($current.vmOptions | Where-Object { $_ -and $_ -notmatch $managed })
+                $was = @($desired.vmOptions | Where-Object { $_ -and $_ -match $managed })
+                $desired['vmOptions'] = @($keep + $was)
+            }
+        }
+        $keys = @($spec.values.Keys | Where-Object { (Encode-Value $current[$_]) -cne (Encode-Value $desired[$_]) })
+        if ($Undo -and (Test-Path -LiteralPath (Join-Path $Transaction "applied/$rel"))) {
+            $applied = Read-Text (Join-Path $Transaction "applied/$rel")
+            if ($before -ceq $applied) {
+                $orig = Join-Path $Transaction "original/$rel"
+                $changes += @{path=$path;rel=$rel;bytes=$(if ([IO.File]::Exists($orig)) { ,([IO.File]::ReadAllBytes($orig)) } else {$null})}
+                continue
+            }
+        }
+        if (!$keys.Count) { continue }
+        $after = if ($spec.json) { Set-JsonFields $before $desired $keys } else { Set-TextFields $before $spec $desired $keys }
+        $changes += @{path=$path;rel=$rel;bytes=$utf8.GetBytes($after);keys=$keys;spec=$spec;before=$before;existed=[IO.File]::Exists($path)}
+    }
+    return $changes
+}
+
+function Invoke-Preset($Action, [double]$RamGiB, [int]$Threads, [int]$Hz) {
+    $profile = Read-Text (Join-Path $root 'instance.json') | ConvertFrom-Json
+    if ($profile.runtime.minecraft -ne '1.21.1' -or $profile.runtime.neoForged -ne '21.1.229' -or
+        (Read-Text (Join-Path $root 'unsup.ini')) -notmatch '(?m)^source=https://raw\.githubusercontent\.com/thecntgfy/endventure-friends-updates/main/manifest\.json\s*$') {
+        throw 'This folder must be the Endventure Friends 2.0.0 XMCL profile.'
+    }
+    $null = [IO.Directory]::CreateDirectory($backup)
+    $lock = [IO.File]::Open((Join-Path $backup 'lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try {
+        $active = Join-Path $backup 'active.txt'
+        if ($Action -eq 'Apply') {
+            if ([IO.File]::Exists($active)) { Write-Host 'A preset backup is already active. Use Restore before applying again.'; return }
+            $specs = @(Get-Specs $profile $RamGiB $Threads $Hz)
+            $changes = @(Make-Changes $specs $null $false)
+            if (!$changes.Count) { Write-Host 'These settings are already active.'; return }
+            $id = [guid]::NewGuid().ToString('N')
+            $tx = Join-Path $backup $id
+            $null = [IO.Directory]::CreateDirectory($tx)
+            $edited = @()
+            foreach ($c in $changes) {
+                if ([IO.File]::Exists($c.path)) {
+                    Write-Atomic (Join-Path $tx "original/$($c.rel)") ([IO.File]::ReadAllBytes($c.path))
+                }
+                Write-Atomic (Join-Path $tx "applied/$($c.rel)") $c.bytes
+                $fields=[ordered]@{}; foreach ($k in $c.keys) { $fields[$k]=$c.spec.values[$k] }
+                $edited += @{path=$c.rel;values=$fields;json=$c.spec.json;section=$c.spec.section;sep=$c.spec.sep;pattern=$c.spec.pattern;managedHeap=($RamGiB -ge 30)}
+            }
+            Write-Atomic (Join-Path $tx 'fields.json') $utf8.GetBytes((ConvertTo-Json -InputObject $edited -Depth 90))
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Set-Preset.ps1') -Destination (Join-Path $backup 'Set-Preset.ps1') -Force
+            Write-Atomic (Join-Path $backup 'Restore.cmd') ([Text.Encoding]::ASCII.GetBytes("@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0Set-Preset.ps1`" -Mode Restore`r`npause`r`n"))
+            Write-Atomic $active $utf8.GetBytes($id)
+            $committed = @()
+            try {
+                foreach ($c in $changes) {
+                    if ($c.existed -ne [IO.File]::Exists($c.path) -or $c.before -cne (Read-Text $c.path)) { throw "File changed while preparing: $($c.rel)" }
+                    Write-Atomic $c.path $c.bytes
+                    $committed += $c
+                }
+            }
+            catch {
+                foreach ($c in $committed) {
+                    $orig = Join-Path $tx "original/$($c.rel)"
+                    if ([IO.File]::Exists($orig)) { Write-Atomic $c.path ([IO.File]::ReadAllBytes($orig)) }
+                    else { [IO.File]::Delete($c.path) }
+                }
+                [IO.File]::Delete($active)
+                throw
+            }
+            Write-Host "Applied $($changes.Count) files. Undo with Friends-Performance-Backup\Restore.cmd."
+        } else {
+            if (![IO.File]::Exists($active)) { Write-Host 'No active preset backup.'; return }
+            $id = Read-Text $active
+            if ($id -cnotmatch '^[a-f0-9]{32}$') { throw 'Invalid backup ID.' }
+            $tx = Join-Path $backup $id
+            $rows = ConvertFrom-Json -InputObject (Read-Text (Join-Path $tx 'fields.json'))
+            $specs = foreach ($row in $rows) {
+                if ($row.path -notin @('options.txt','instance.json','config/memorysettings.json','config/iris.properties','config/DistantHorizons.toml','shaderpacks/ComplementaryReimagined_r5.7.1.zip.txt')) { throw 'Unexpected backup path.' }
+                $v=[ordered]@{}; foreach ($p in $row.values.PSObject.Properties) { $v[$p.Name]=$p.Value }
+                @{path=$row.path;json=$row.json;section=$row.section;sep=$row.sep;pattern=$row.pattern;values=$v;managedHeap=$row.managedHeap}
+            }
+            foreach ($c in @(Make-Changes $specs $tx $true)) {
+                if ($null -eq $c.bytes) { [IO.File]::Delete($c.path) } else { Write-Atomic $c.path $c.bytes }
+            }
+            [IO.File]::Delete($active)
+            Write-Host 'Previous settings restored.'
+        }
+    } finally { $lock.Dispose() }
+}
+
+if ($MyInvocation.InvocationName -ne '.') {
+    try {
+        if (Get-Process XMCL -ErrorAction SilentlyContinue) { throw 'Close XMCL, including its tray icon, then run again.' }
+        $games = Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'"
+        if ($games | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($root, [StringComparison]::OrdinalIgnoreCase) -ge 0 }) {
+            throw 'Close Minecraft for this profile, then run again.'
+        }
+        if ($Mode -eq 'Restore') { Invoke-Preset Restore 0 0 0 }
+        else {
+            $ram = (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB
+            $hz = try { Get-DisplayLimit } catch { 0 }
+            Invoke-Preset Apply $ram ([Environment]::ProcessorCount) $hz
+        }
+    } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }
+}

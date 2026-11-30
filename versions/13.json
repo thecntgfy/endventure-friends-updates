@@ -1,0 +1,80 @@
+{
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256",
+  "changes": [
+    {
+      "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
+      "to_size": 774220,
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar"
+    },
+    {
+      "path": "mods/AsyncParticles-21.1.4.14+1.21.1.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "f5a113296288f3e9b04726f1e4ee0bce82f6dde22db216d9a511e85f501fed56",
+      "to_size": 1335239,
+      "url": "https://cdn.modrinth.com/data/c3onkd5k/versions/3Svh1w9H/AsyncParticles-21.1.4.14%2B1.21.1.jar"
+    },
+    {
+      "path": "mods/noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c",
+      "to_size": 60296,
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar"
+    },
+    {
+      "path": "mods/Ixeris-4.6.11+1.21.1-neoforge.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "145c11cb7b0801a8111aea6eb645b8c1b36b1a44ca1d6f6df2bf1db37d082aa9",
+      "to_size": 698847,
+      "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/SMNtHcH8/Ixeris-4.6.11%2B1.21.1-neoforge.jar"
+    },
+    {
+      "path": "mods/endventure_neoforge_perf-1.0.0.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "8802a47af254a20826a4632dd5bec4436d5cd89b9fbf897fe25d90e512b6eb58",
+      "to_size": 29463
+    },
+    {
+      "path": "config/endventure_perf.properties",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "44906c9742b1edb0a14cff775b35e9c1939dd5e1d5ba62c27dcfc11845661413",
+      "to_size": 300
+    },
+    {
+      "path": "friends-performance/preset.json",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "9e6e84f16de56fe61b3b53f22360de2b803b6676ac2d59abb8454e861c2ecd6b",
+      "to_size": 1233
+    },
+    {
+      "path": "friends-performance/Set-Preset.ps1",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "2e439b22055afcdfefe6de793e46966a8f52b14dfbf42576534dc9c6df67910e",
+      "to_size": 14126
+    },
+    {
+      "path": "friends-performance/README.txt",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "d4a2dd5b2485622ad6eeb750ef1ae0ae7eebee861d6c54447c58e78990aac636",
+      "to_size": 4088
+    },
+    {
+      "path": "Friends-Performance.cmd",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "7b44ddd96a3d26acd35962c3f6233de14a727ebcd7eafb39fd8caa13780444b1",
+      "to_size": 162
+    }
+  ]
+}

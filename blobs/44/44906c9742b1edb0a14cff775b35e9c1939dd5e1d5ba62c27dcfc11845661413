@@ -1,0 +1,9 @@
+enableDhRenderParamFastCopy=false
+enableDhDependencyInjectorCache=false
+enableFzzyConditionCache=false
+enableCuriosItemKeyCache=false
+enableAmbientBiomeCache=false
+enableLionfishFastFluidCollision=false
+disableVeilBloom=false
+disableVeilFirstPersonFbo=false
+cancelAccelRenderSophChest=false

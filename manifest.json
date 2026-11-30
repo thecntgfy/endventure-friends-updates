@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — внутриигровые репорты",
-      "code": 12
+      "code": 13,
+      "name": "Endventure 2.0.0 — оптимизация клиента"
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — внутриигровые репорты",
+        "code": 12
+      },
       {
         "name": "Endventure 2.0.0 — Shift-клики в сундуках и бочках",
         "code": 11

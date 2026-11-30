@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "path": "options.txt",
+      "sep": ":",
+      "values": {
+        "renderDistance": "12",
+        "simulationDistance": "12",
+        "enableVsync": "false"
+      }
+    },
+    {
+      "path": "config/DistantHorizons.toml",
+      "sep": " = ",
+      "section": "common.multiThreading",
+      "values": {
+        "numberOfThreads": "6",
+        "threadRunTimeRatio": "\"0.5\"",
+        "threadPriority": "3"
+      }
+    },
+    {
+      "path": "config/iris.properties",
+      "sep": "=",
+      "values": {
+        "maxShadowRenderDistance": "6"
+      }
+    },
+    {
+      "path": "config/memorysettings.json",
+      "json": true,
+      "sep": "",
+      "values": {
+        "maximumClient.maximumClient": 16384
+      }
+    },
+    {
+      "path": "instance.json",
+      "json": true,
+      "sep": "",
+      "values": {}
+    },
+    {
+      "path": "shaderpacks/ComplementaryReimagined_r5.7.1.zip.txt",
+      "sep": "=",
+      "values": {
+        "ANISOTROPIC_FILTER": "4",
+        "CLOUD_QUALITY": "2",
+        "COLORED_LIGHTING": "0",
+        "DETAIL_QUALITY": "2",
+        "SHADOW_QUALITY": "1",
+        "shadowDistance": "96.0",
+        "ENTITY_SHADOW": "-1",
+        "SHADER_STYLE": "4"
+      }
+    }
+  ]
+}
