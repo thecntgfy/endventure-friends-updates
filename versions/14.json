@@ -1,0 +1,21 @@
+{
+  "changes": [
+    {
+      "path": "mods/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+      "from_hash": "864e70def5b0d54d619b940b66bb2784e91d3f3fc253064fdc1b3fc5786cbfab",
+      "from_size": 28289212,
+      "to_hash": null,
+      "to_size": 0
+    },
+    {
+      "path": "mods/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "f7fb18da888cd0cdb7130f7e654a6544ef35f788ccf2279f2cbc280d82596730",
+      "to_size": 31246038,
+      "url": "https://mediafilez.forgecdn.net/files/10023/969/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar"
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
