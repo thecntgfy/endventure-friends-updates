@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — Distant Horizons 3.4.0",
-      "code": 14
+      "name": "Endventure 2.0.0 — исправление самоцветов Apotheosis",
+      "code": 15
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — Distant Horizons 3.4.0",
+        "code": 14
+      },
       {
         "code": 13,
         "name": "Endventure 2.0.0 — оптимизация клиента"

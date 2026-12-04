@@ -1,0 +1,41 @@
+{
+  "changes": [
+    {
+      "path": "kubejs/data/apotheosis/gems/core/warlord.json",
+      "from_hash": "edd1239be661babb0761303bdada5d1e1a9857b931ab3248a86878c3e7e26e67",
+      "from_size": 1833,
+      "to_hash": "6301b4cf36b8c957efaf2dd1e734d556cb96155030c6a0a3d8699916c442935a",
+      "to_size": 1870
+    },
+    {
+      "path": "kubejs/data/apotheosis/gems/the_end/endersurge.json",
+      "from_hash": "4c09c5c0670d2c0d8c62aa2724bd01d9eaccbb601590128bc1609a7887f7f251",
+      "from_size": 771,
+      "to_hash": "dccf3c9794d51c547c1b07203625cafbb6a9e84da81fa198b32c75a757f193c9",
+      "to_size": 802
+    },
+    {
+      "path": "kubejs/data/irons_apothic/gems/external/mycotoxin_crystal.json",
+      "from_hash": "aa535f7b8f82ffae882dbe49812925c2f2f412ed83acfea8276dffee8082ea7c",
+      "from_size": 2145,
+      "to_hash": "2954ff2afb2da379bc28824081a665401fbb035ac993d4827a0b27a675ddc81b",
+      "to_size": 2149
+    },
+    {
+      "path": "kubejs/data/irons_apothic/gems/external/resonant_quartz.json",
+      "from_hash": "a3082608a223c9c24c17a6421bccfc0539ffd4d477d7320eaaccf19582efc80d",
+      "from_size": 2218,
+      "to_hash": "682600668af46177bb80e588ecc106e2719de0f511a8d73e9d3b4f256635fd7b",
+      "to_size": 2217
+    },
+    {
+      "path": "kubejs/data/irons_apothic/gems/external/umbral_obsidian.json",
+      "from_hash": "f17e6c865e0f8a5bc1d9b3d8690bb528141a61db9b8578de5408d90081d1e69f",
+      "from_size": 2044,
+      "to_hash": "dd387274d49be74b4674e7d333e091062e1f6b7108ed6b41a1c3934eefe4aa90",
+      "to_size": 2048
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
