@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "path": "mods/endventure-news-1.0.0.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "f438358b1fd84001c7585b2106e1a3a7da5ec24cd523e26642e8953e55153cd1",
+      "to_size": 12539
+    },
+    {
+      "path": "config/endventure-news/releases.json",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "b541d5ea811f2628932addb0e9f4087b2640f11384ea96530fe180439b718a6c",
+      "to_size": 3524
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
