@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "path": "config/endventure-news/releases.json",
+      "from_hash": "42cf3c56ad6410ece4c84cefce2923374dc24b01d9422c31aa87b3ce5eebe864",
+      "from_size": 4086,
+      "to_hash": "d96fd41d26234327b3eae013ad96a614c87a3bc47a1798e5419b17f188ebc531",
+      "to_size": 4316
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}

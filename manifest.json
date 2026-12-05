@@ -3,10 +3,14 @@
   "name": "Endventure - Friends",
   "versions": {
     "current": {
-      "name": "Endventure 2.0.0 — исправление автопополнения стака",
-      "code": 17
+      "name": "Endventure 2.0.0 — награда Farmer’s Delight",
+      "code": 18
     },
     "history": [
+      {
+        "name": "Endventure 2.0.0 — исправление автопополнения стака",
+        "code": 17
+      },
       {
         "name": "Endventure 2.0.0 — патчноуты и добыча глины",
         "code": 16
