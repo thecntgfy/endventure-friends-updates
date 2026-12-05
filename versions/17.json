@@ -1,0 +1,28 @@
+{
+  "changes": [
+    {
+      "path": "config/endventure-news/releases.json",
+      "from_hash": "b541d5ea811f2628932addb0e9f4087b2640f11384ea96530fe180439b718a6c",
+      "from_size": 3524,
+      "to_hash": "42cf3c56ad6410ece4c84cefce2923374dc24b01d9422c31aa87b3ce5eebe864",
+      "to_size": 4086
+    },
+    {
+      "path": "mods/inventoryessentials-neoforge-1.21.1-21.1.15.jar",
+      "from_hash": "2ff1c0c036851e367072335c3deb8e28510b23fa0785f38bebe9394d083b885e",
+      "from_size": 189939,
+      "to_hash": null,
+      "to_size": 0
+    },
+    {
+      "path": "mods/inventoryessentials-neoforge-1.21.1-21.1.20.jar",
+      "from_hash": null,
+      "from_size": 0,
+      "to_hash": "b945b5594a885b15b4b966b1aa6cbe1d392aba9b154a95a43e5731f9f6e01646",
+      "to_size": 201140,
+      "url": "https://cdn.modrinth.com/data/Boon8xwi/versions/B2gBjJSj/inventoryessentials-neoforge-1.21.1-21.1.20.jar"
+    }
+  ],
+  "unsup_manifest": "update-1",
+  "hash_function": "SHA-2 256"
+}
